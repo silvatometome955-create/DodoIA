@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17102d">
+  <meta name="description" content="Dodoi AI transforma histórias em projetos de animação 3D.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Dodoi AI</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:system-ui,Arial;background:linear-gradient(160deg,#21143d,#090812);color:#fff}
+    main{max-width:680px;margin:auto;padding:26px 18px 48px}.brand{font-size:30px;font-weight:900;letter-spacing:1px;margin:8px 0 4px}
+    .sub{color:#d2c1ff;margin:0 0 22px}.panel{background:#241d38;border:1px solid #46366a;border-radius:20px;padding:18px;margin:16px 0}
+    label{display:block;font-weight:700;margin:12px 0 8px}textarea,select{width:100%;border-radius:12px;border:1px solid #6b5b89;background:#171326;color:#fff;padding:13px;font:inherit}
+    textarea{min-height:145px;resize:vertical}.choices{display:flex;gap:8px;flex-wrap:wrap}.choices button{background:#393052;color:#fff;border:1px solid #655184;border-radius:10px;padding:10px 14px}
+    .choices button[aria-pressed=true]{background:#8b5cf6;border-color:#b69aff}.primary{width:100%;padding:15px;border:0;border-radius:13px;background:#8b5cf6;color:white;font-weight:800;font-size:16px;margin-top:16px}
+    .muted{color:#c8bce0;font-size:13px}.status{white-space:pre-wrap;overflow-wrap:anywhere}.tag{display:inline-block;background:#34234f;color:#ddccff;border-radius:99px;padding:6px 10px;font-size:12px}
+  </style>
+</head>
+<body>
+<main>
+  <div class="brand">DODOI AI ✨</div>
+  <p class="sub">Transforma a tua imaginação em histórias animadas.</p>
+  <span class="tag">Android • Online • Animação 3D • 9:16</span>
+  <section class="panel">
+    <label for="prompt">A tua história</label>
+    <textarea id="prompt" placeholder="Ex.: Um bebé sonhava conduzir um autocarro e ajudar os amigos..."></textarea>
+    <label>Duração pretendida</label>
+    <div class="choices" id="durations">
+      <button type="button" data-min="2" aria-pressed="true">2 min</button>
+      <button type="button" data-min="3" aria-pressed="false">3 min</button>
+      <button type="button" data-min="5" aria-pressed="false">5 min</button>
+      <button type="button" data-min="10" aria-pressed="false">10 min</button>
+    </div>
+    <label for="voice">Narração</label>
+    <select id="voice"><option value="pt">Português</option><option value="pt-MZ">Português (Moçambique), se disponível no motor</option></select>
+    <p class="muted">Formato vertical 9:16 • Estilo 3D • Sem anúncios.</p>
+    <button class="primary" id="generate">CRIAR VÍDEO</button>
+  </section>
+  <section class="panel">
+    <strong>Estado do projeto</strong>
+    <p class="status" id="status">A Dodoi AI está pronta para receber uma história. A geração real será ativada quando um motor de vídeo estiver ligado ao servidor.</p>
+    <p class="muted" id="job"></p>
+  </section>
+  <p class="muted">Protótipo inicial. Não introduzas palavras-passe ou chaves API nesta página.</p>
+</main>
+<script>
+let duration=2;
+document.querySelectorAll('#durations button').forEach(b=>b.addEventListener('click',()=>{
+  duration=Number(b.dataset.min);
+  document.querySelectorAll('#durations button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+}));
+document.querySelector('#generate').addEventListener('click',async()=>{
+  const prompt=document.querySelector('#prompt').value.trim();
+  const status=document.querySelector('#status');
+  const job=document.querySelector('#job');
+  if(prompt.length<10){status.textContent='Escreve uma história com pelo menos 10 caracteres.';return;}
+  status.textContent='A interface está pronta, mas o servidor de geração ainda não foi ligado.';
+  job.textContent='Duração escolhida: '+duration+' minutos. Estilo 3D, formato 9:16.';
+});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body>
+</html>
